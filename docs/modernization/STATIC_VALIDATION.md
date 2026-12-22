@@ -1,0 +1,16 @@
+# Static validation (Grunt 0.4.5 edition)
+
+Run: `python -W ignore -I tools/qa/contract-check.py --mutate` (2026-12-21).
+
+| Check | Method | Result |
+| --- | --- | --- |
+| Routes, argument names, required arguments | client source parsed as text vs live backend signatures | PASS (9 operations + login/logout) |
+| Response fields read | every snake_case key must appear in a live reply | PASS |
+| Rating constants, age and deductible tables, claim machine | client text vs backend `rules.py` | PASS |
+| Permission names | must exist in the backend | PASS |
+| Module member existence, call arity, `data-act` handlers, DOM ids | text rules | PASS |
+| Build wiring and version pins | `Gruntfile.js` (jshint, clean, concat, uglify, cssmin, copy, watch) and `package.json` with exact versions | PASS |
+| Era bans (no ES2015+), bracket balance | text rules | PASS |
+| Mutations | 21 deliberate breakages | 21 of 21 caught |
+
+**What this cannot show:** that the real Grunt builds the project, or that any package version installs.
